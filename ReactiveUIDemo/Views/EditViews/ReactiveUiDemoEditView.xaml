@@ -1,0 +1,76 @@
+﻿<abstractions:ViewWithEditDrawerHandler x:TypeArguments="editViewModels:ReactiveUiDemoEditViewModel"
+                                        x:Class="ReactiveUIDemo.Views.EditViews.ReactiveUiDemoEditView"
+                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                                        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                                        xmlns:abstractions="clr-namespace:Caudalie.Core.RxUI.Wpf.Abstractions;assembly=Caudalie.Core.RxUI.Wpf"
+                                        xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+                                        xmlns:editViewModels="clr-namespace:ReactiveUIDemo.ViewModels.EditViewModels"
+                                        xmlns:helpers="clr-namespace:Caudalie.Core.RxUI.Wpf.Helpers;assembly=Caudalie.Core.RxUI.Wpf"
+                                        xmlns:userControls="clr-namespace:Caudalie.Core.RxUI.Wpf.UserControls;assembly=Caudalie.Core.RxUI.Wpf"
+                                        Background="{telerik:FluentResource ResourceKey=PrimaryBackgroundBrush}"
+                                        mc:Ignorable="d"
+                                        Width="350">
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/Resources/ModuleResourceDictionary.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0" Orientation="Vertical">
+            <ContentControl Style="{StaticResource SectionTitle}" Content="Articles" Margin="0,0,0,10" />
+            
+            <ContentControl Style="{StaticResource ErrorReportingContentControlStyle}">
+                <StackPanel Margin="0,10,0,0">
+                    <TextBlock Text="Référence" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,0,0,10" />
+                    <TextBox x:Name="RefTextBox" />
+                    <ContentControl x:Name="RefErrorMessage" Margin="0 5" Style="{StaticResource StringErrorReportingContentControlStyle}" />
+                </StackPanel>
+            </ContentControl>
+            
+            <ContentControl Style="{StaticResource ErrorReportingContentControlStyle}">
+                <StackPanel Margin="0,10,0,0">
+                    <TextBlock Text="Designation" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,0,0,10" />
+                    <TextBox x:Name="DesignationTextBox" />
+                    <ContentControl x:Name="DesignationErrorMessage" Margin="0 5" Style="{StaticResource StringErrorReportingContentControlStyle}" />
+                </StackPanel>
+            </ContentControl>
+            
+            <ContentControl Style="{StaticResource ErrorReportingContentControlStyle}">
+                <StackPanel Margin="0,10,0,0">
+                    <TextBlock Text="Poids" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,0,0,10" />
+                    <telerik:RadNumericUpDown x:Name="PoidsNumericUpDown" Minimum="0" />
+                    <ContentControl x:Name="PoidsErrorMessage" Margin="0 5" Style="{StaticResource StringErrorReportingContentControlStyle}" />
+                </StackPanel>
+            </ContentControl>
+            
+            <ContentControl Style="{StaticResource ErrorReportingContentControlStyle}">
+                <StackPanel Margin="0,10,0,0">
+                    <TextBlock Text="Quantité" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,0,0,10" />
+                    <telerik:RadNumericUpDown x:Name="QuantiteNumericUpDown" Minimum="0" IsInteger="True" />
+                    <ContentControl x:Name="QuantiteErrorMessage" Margin="0 5" Style="{StaticResource StringErrorReportingContentControlStyle}" />
+                </StackPanel>
+            </ContentControl>
+        </StackPanel>
+        
+        <StackPanel Orientation="Horizontal" Margin="0 10 0 0" Grid.Row="1" HorizontalAlignment="Right">
+            <telerik:RadButton Content="Annuler" x:Name="CancelButton" Margin="0 0 5 0" />
+            <telerik:RadButton Content="Enregistrer" x:Name="SaveButton" Margin="5 0 0 0" Style="{StaticResource AccentButtonStyle}" />
+        </StackPanel>
+        
+        <userControls:ErrorStatusWithDetails Grid.Row="2" x:Name="ErrorStatusView" 
+                                             Margin="0 10 0 0" Visibility="Collapsed" 
+                                             ErrorStatusMessage="Une erreur est survenue lors de l'enregistrement."/>
+    </Grid>
+</abstractions:ViewWithEditDrawerHandler>

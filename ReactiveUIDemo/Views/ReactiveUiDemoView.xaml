@@ -1,0 +1,68 @@
+﻿<abstractions:ViewWithEditDrawer
+                x:Class="ReactiveUIDemo.Views.ReactiveUiDemoView"
+                x:TypeArguments="viewModels:ReactiveUiDemoViewModel"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:abstractions="clr-namespace:Caudalie.Core.RxUI.Wpf.Abstractions;assembly=Caudalie.Core.RxUI.Wpf"
+                xmlns:viewModels="clr-namespace:ReactiveUIDemo.ViewModels"
+                xmlns:helpers="clr-namespace:Caudalie.Core.RxUI.Wpf.Helpers;assembly=Caudalie.Core.RxUI.Wpf"
+                xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+                xmlns:models="clr-namespace:ReactiveUIDemo.Models"
+                xmlns:userControls="clr-namespace:Caudalie.Core.RxUI.Wpf.UserControls;assembly=Caudalie.Core.RxUI.Wpf"
+                mc:Ignorable="d"
+                d:DesignHeight="600" d:DesignWidth="600">
+        
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <helpers:SharedResourceDictionary Source="pack://application:,,,/Resources/ModuleResourceDictionary.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            
+            <telerik:RadGridView
+                Grid.Row="0"
+                x:Name="ArticlesGridView"
+                Margin="10"
+                SelectionMode="Extended"
+                RowIndicatorVisibility="Collapsed"
+                IsReadOnly="True"
+                AutoGenerateColumns="False"
+                MouseDoubleClick="ArticlesGridView_OnMouseDoubleClick"
+                d:DataContext="{d:DesignInstance models:ArticlesModel}">
+                <telerik:RadGridView.Columns>
+                    <telerik:GridViewDataColumn Header="Reference" Width="*" UniqueName="Reference" DataMemberBinding="{Binding Reference}" />
+                    <telerik:GridViewDataColumn Header="Designation" Width="*" UniqueName="Designation" DataMemberBinding="{Binding Designation}" />
+                    <telerik:GridViewDataColumn Header="Poids" Width="*" UniqueName="Poids" DataMemberBinding="{Binding Poids}" DataFormatString="{} {0:0.##}" />
+                    <telerik:GridViewDataColumn Header="Quantite" Width="*" UniqueName="Quantité" DataMemberBinding="{Binding Quantite}" />
+                </telerik:RadGridView.Columns>
+            </telerik:RadGridView>
+            
+            <StackPanel Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" Orientation="Horizontal" Margin="5">
+                <telerik:RadPathButton x:Name="AddButton" Content="Nouveau" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphPlus}}" Height="35" Margin="5,0,5,0" />
+                <telerik:RadPathButton x:Name="EditButton" Content="Modifier" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphEdit}}" Height="35" Margin="5,0,5,0" />
+                <telerik:RadPathButton x:Name="DeleteButton" Content="Supprimer" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphClose}}"  Height="35" Margin="5,0,5,0" />
+            </StackPanel>
+            
+            
+            <userControls:ErrorStatusWithDetails Grid.Column="0" Grid.Row="2" x:Name="ErrorStatusView" 
+                                                 Margin="0 10 0 0" Visibility="Collapsed" 
+                                                 ErrorStatusMessage="Une erreur est survenue lors de l'enregistrement."/>
+        </Grid>
+        
+        <!-- Overlay opaque -->
+        <Grid Background="#80505090" x:Name="OverlayGrid" Visibility="Hidden" Opacity="0" />
+        <!-- Panel d'édition, s'affiche sous forme de Drawer -->
+        <Grid Width="0" HorizontalAlignment="Right" x:Name="EditPlaceHolderGrid" />
+    </Grid>
+</abstractions:ViewWithEditDrawer>
