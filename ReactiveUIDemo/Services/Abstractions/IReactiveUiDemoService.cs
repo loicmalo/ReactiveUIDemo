@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using ReactiveUIDemo.Models;
+﻿using ReactiveUIDemo.Models;
 
 namespace ReactiveUIDemo.Services.Abstractions;
 

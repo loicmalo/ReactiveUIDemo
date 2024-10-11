@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using Caudalie.Core.Database.Abstractions;
-using JetBrains.Annotations;
+﻿using Caudalie.Core.Database.Abstractions;
 using ReactiveUIDemo.Models;
 using ReactiveUIDemo.Queries.Abstractions;
 using ReactiveUIDemo.Services.Abstractions;
@@ -9,43 +7,46 @@ namespace ReactiveUIDemo.Services;
 
 public class ReactiveUiDemoService : IReactiveUiDemoService
 {
-    [NotNull] private IDbConnectionFactory LogistiqueDbConnectionFactory { get; set; }
+    private IDbConnectionFactory ArticleDbConnectionFactory { get; set; }
 
-    [NotNull] private readonly ILogistiqueQueries _logistiqueQueries;
+    private readonly IArticleQueries _articleQueries;
 
-    public ReactiveUiDemoService([NotNull] IDbConnectionFactory logistiqueDbConnectionFactory, [NotNull] ILogistiqueQueries logistiqueQueries)
+    public ReactiveUiDemoService(IDbConnectionFactory articleDbConnectionFactory, IArticleQueries articleQueries)
     {
-        LogistiqueDbConnectionFactory = logistiqueDbConnectionFactory;
-        _logistiqueQueries = logistiqueQueries;
+        ArticleDbConnectionFactory = articleDbConnectionFactory;
+        _articleQueries = articleQueries;
     }
 
     public List<ArticlesModel> GetArticles()
     {
-        using var conn = LogistiqueDbConnectionFactory.CreateConnection();
-        
-        return _logistiqueQueries.GetAllArticles(conn);
+        using var conn = ArticleDbConnectionFactory.CreateConnection();
+        SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_e_sqlite3());
+
+        return _articleQueries.GetAllArticles(conn);
     }
 
     public void SaveArticleModel(ArticlesModel article)
     {
-        using var conn = LogistiqueDbConnectionFactory.CreateConnection();
+        using var conn = ArticleDbConnectionFactory.CreateConnection();
+        SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_e_sqlite3());
         conn.Open();
         using var transaction = conn.BeginTransaction();
 
-        _logistiqueQueries.UpdateArticle(conn, article, transaction);
+        _articleQueries.UpdateArticle(conn, article, transaction);
         
         transaction.Commit();
     }
 
     public void DeleteArticles(IEnumerable<int> select)
     {
-        using var conn = LogistiqueDbConnectionFactory.CreateConnection();
+        using var conn = ArticleDbConnectionFactory.CreateConnection();
+        SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_e_sqlite3());
         conn.Open();
         using var transaction = conn.BeginTransaction();
 
         foreach (var id in select)
         {
-            _logistiqueQueries.DeleteArticle(conn, id, transaction);
+            _articleQueries.DeleteArticle(conn, id, transaction);
         }
         
         transaction.Commit();

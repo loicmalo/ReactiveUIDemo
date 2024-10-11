@@ -1,12 +1,10 @@
-﻿using System.Data.SqlClient;
+﻿using System.IO;
 using Caudalie.Core.Database;
-using Caudalie.Core.Database.Abstractions;
 using Caudalie.Core.RxUI.Abstractions;
-using Caudalie.Core.RxUI.Wpf.Helpers;
+using Microsoft.Data.Sqlite;
 using ReactiveUIDemo.Queries;
 using ReactiveUIDemo.Services;
 using ReactiveUIDemo.ViewModels;
-using Splat;
 
 namespace ReactiveUIDemo;
 
@@ -20,8 +18,8 @@ public partial class MainWindow : IMainWindow
         InitializeComponent();
     
         var service = new ReactiveUiDemoService(
-            new DbConnectionFactory(_ => new SqlConnection("data source=logistique-sql1.lab.caudalie.lan; initial catalog=Logistique; integrated security=True; MultipleActiveResultSets=True; App={AppName}")),
-            new LogistiqueQueries());
+            new DbConnectionFactory(_ => new SqliteConnection("Data Source = " + Directory.GetCurrentDirectory() + "\\Resources\\sqlLiteDemo.db")),
+            new ArticleQueries());
         ReactiveUiDemoView.ViewModel = new ReactiveUiDemoViewModel(service);
     }
 

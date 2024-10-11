@@ -49,9 +49,9 @@
             </telerik:RadGridView>
             
             <StackPanel Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" Orientation="Horizontal" Margin="5">
-                <telerik:RadPathButton x:Name="AddButton" Content="Nouveau" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphPlus}}" Height="35" Margin="5,0,5,0" />
-                <telerik:RadPathButton x:Name="EditButton" Content="Modifier" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphEdit}}" Height="35" Margin="5,0,5,0" />
-                <telerik:RadPathButton x:Name="DeleteButton" Content="Supprimer" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphClose}}"  Height="35" Margin="5,0,5,0" />
+                <telerik:RadPathButton x:Name="AddButton" Content="Nouveau" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphPlus}}" PathStyle="{StaticResource GreenColorPathStyle}" Height="35" Margin="5,0,5,0" />
+                <telerik:RadPathButton x:Name="EditButton" Content="Modifier" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphEdit}}" PathStyle="{StaticResource BlueColorPathStyle}" Height="35" Margin="5,0,5,0" />
+                <telerik:RadPathButton x:Name="DeleteButton" Content="Supprimer" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphClose}}" PathStyle="{StaticResource RedColorPathStyle}"  Height="35" Margin="5,0,5,0" />
             </StackPanel>
             
             

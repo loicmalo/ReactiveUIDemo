@@ -21,4 +21,18 @@
             </Setter.Value>
         </Setter>
     </Style>
+    
+    <Style TargetType="Path" x:Key="PathMarginStyle">
+        <Setter Property="Margin" Value="0,2,0,0" />
+    </Style>
+    <Style TargetType="Path" x:Key="GreenColorPathStyle" BasedOn="{StaticResource PathMarginStyle}">
+        <Setter Property="Fill" Value="ForestGreen"/>
+    </Style>
+    <Style TargetType="Path" x:Key="RedColorPathStyle" BasedOn="{StaticResource PathMarginStyle}">
+        <Setter Property="Fill" Value="IndianRed"/>
+    </Style>
+    <Style TargetType="Path" x:Key="BlueColorPathStyle" BasedOn="{StaticResource PathMarginStyle}">
+        <Setter Property="Fill" Value="DodgerBlue"/>
+    </Style>
+    
 </ResourceDictionary>

@@ -1,10 +1,9 @@
-﻿using System.Collections.Generic;
-using System.Data;
+﻿using System.Data;
 using ReactiveUIDemo.Models;
 
 namespace ReactiveUIDemo.Queries.Abstractions;
 
-public interface ILogistiqueQueries
+public interface IArticleQueries
 {
     public List<ArticlesModel> GetAllArticles(IDbConnection connection, IDbTransaction transaction = null);
     void UpdateArticle(IDbConnection connection, ArticlesModel article, IDbTransaction transaction = null);
