@@ -20,7 +20,6 @@ public class ReactiveUiDemoService : IReactiveUiDemoService
     public List<ArticlesModel> GetArticles()
     {
         using var conn = ArticleDbConnectionFactory.CreateConnection();
-        SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_e_sqlite3());
 
         return _articleQueries.GetAllArticles(conn);
     }
@@ -28,7 +27,6 @@ public class ReactiveUiDemoService : IReactiveUiDemoService
     public void SaveArticleModel(ArticlesModel article)
     {
         using var conn = ArticleDbConnectionFactory.CreateConnection();
-        SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_e_sqlite3());
         conn.Open();
         using var transaction = conn.BeginTransaction();
 
@@ -40,7 +38,6 @@ public class ReactiveUiDemoService : IReactiveUiDemoService
     public void DeleteArticles(IEnumerable<int> select)
     {
         using var conn = ArticleDbConnectionFactory.CreateConnection();
-        SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_e_sqlite3());
         conn.Open();
         using var transaction = conn.BeginTransaction();
 
