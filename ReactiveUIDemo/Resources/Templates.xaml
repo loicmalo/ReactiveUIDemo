@@ -1,9 +1,8 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:tk="http://schemas.telerik.com/2008/xaml/presentation"
-                    xmlns:helpers="clr-namespace:Caudalie.Core.RxUI.Wpf.Helpers;assembly=Caudalie.Core.RxUI.Wpf">
+                    xmlns:helpers="clr-namespace:ReactiveUIDemo.Common.Helpers">
     <ResourceDictionary.MergedDictionaries>
-        <helpers:DesignTimeResourceDictionary DesignTimeSource="pack://application:,,,/Caudalie.Core.RxUI.Wpf;Component/Resources/ApplicationResourceDictionary.xaml" />
+        <helpers:DesignTimeResourceDictionary DesignTimeSource="pack://application:,,,/Common/Resources/ApplicationResourceDictionary.xaml" />
     </ResourceDictionary.MergedDictionaries>
     
     <!-- Modules d'import -->

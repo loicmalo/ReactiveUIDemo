@@ -1,10 +1,11 @@
 ﻿using System.Collections.ObjectModel;
 using System.Reactive;
 using System.Reactive.Linq;
-using Caudalie.Core.Common.Exceptions;
 using DynamicData;
 using ReactiveUI;
 using ReactiveUI.Fody.Helpers;
+using ReactiveUIDemo.Common;
+using ReactiveUIDemo.Common.Exceptions;
 using ReactiveUIDemo.Models;
 using ReactiveUIDemo.Services.Abstractions;
 using ReactiveUIDemo.ViewModels.EditViewModels;

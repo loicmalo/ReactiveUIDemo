@@ -2,7 +2,7 @@
 using System.Reactive.Linq;
 using System.Windows;
 using System.Windows.Input;
-using Caudalie.Core.RxUI.Extensions;
+using ReactiveUIDemo.Common.Extensions;
 using ReactiveUI;
 using ReactiveUIDemo.Views.EditViews;
 

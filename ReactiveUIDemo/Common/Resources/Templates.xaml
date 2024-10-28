@@ -1,0 +1,27 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+                    xmlns:exceptions="clr-namespace:ReactiveUIDemo.Common.Exceptions">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Common/Resources/ThemeAndStyles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    
+    <ControlTemplate x:Key="SectionTitleTemplate" TargetType="{x:Type Label}">
+        <Border BorderThickness="0,0,0,1" BorderBrush="LightGray" Padding="0,0,0,5" Margin="{TemplateBinding Margin}">
+            <TextBlock Text="{TemplateBinding Content}" Style="{DynamicResource SubtitleTextBlockStyle}" />
+        </Border>
+    </ControlTemplate>
+    
+    <!-- affichage d'un callout qui affiche le détail d'une exception -->
+    <DataTemplate x:Key="ExceptionWithTimeStampCalloutTemplate" DataType="{x:Type exceptions:ExceptionWithTimeStampModel}">
+        <Grid Width="{Binding RelativeSource={RelativeSource AncestorType=telerik:RadCallout}, Path=ActualWidth}"
+              Height="{Binding RelativeSource={RelativeSource AncestorType=telerik:RadCallout}, Path=ActualHeight}"
+              HorizontalAlignment="Stretch">
+            <StackPanel Margin="10">
+                <TextBlock Style="{StaticResource NoticeTextBlockStyle}" Text="{Binding TimeStamp}" />
+                <TextBlock Style="{StaticResource SubtitleEmphasisTextBlockStyle}" Text="{Binding Exception.Message}" />
+                <TextBlock Style="{StaticResource NoticeTextBlockStyle}" Text="{Binding Exception.InnerException.Message, FallbackValue=''}" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

@@ -1,7 +1,7 @@
 ﻿using System.IO;
-using Caudalie.Core.Database;
-using Caudalie.Core.RxUI.Abstractions;
 using Microsoft.Data.Sqlite;
+using ReactiveUIDemo.Common.Abstractions;
+using ReactiveUIDemo.Common.Database;
 using ReactiveUIDemo.Queries;
 using ReactiveUIDemo.Services;
 using ReactiveUIDemo.ViewModels;

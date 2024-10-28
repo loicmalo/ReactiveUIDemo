@@ -10,10 +10,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Caudalie.Core.Common" Version="6.1.0" />
-      <PackageReference Include="Caudalie.Core.Database" Version="8.1.0" />
-      <PackageReference Include="Caudalie.Core.RxUI" Version="2.0.0" />
-      <PackageReference Include="Caudalie.Core.RxUI.Wpf" Version="2.1.0" />
+      <PackageReference Include="Dapper.EntityFramework" Version="2.0.151" />
+      <PackageReference Include="JetBrains.Annotations" Version="2024.2.0" />
       <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
       <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.10" />
       <PackageReference Include="ReactiveUI" Version="20.1.52" />
@@ -21,6 +19,14 @@
       <PackageReference Include="ReactiveUI.Fody" Version="19.5.41" />
       <PackageReference Include="ReactiveUI.Validation" Version="4.0.9" />
       <PackageReference Include="ReactiveUI.WPF" Version="20.1.1" />
+      <PackageReference Include="Serilog" Version="4.1.0" />
+        <PackageReference Include="Telerik.Windows.Controls.for.Wpf" Version="2023.1.117" />
+        <PackageReference Include="Telerik.Windows.Controls.for.Wpf.fr" Version="2023.1.117" />
+        <PackageReference Include="Telerik.Windows.Controls.GridView.for.Wpf" Version="2023.1.117" />
+        <PackageReference Include="Telerik.Windows.Controls.Input.for.Wpf" Version="2023.1.117" />
+        <PackageReference Include="Telerik.Windows.Controls.Navigation.for.Wpf" Version="2023.1.117" />
+        <PackageReference Include="Telerik.Windows.Data.for.Wpf" Version="2023.1.117" />
+        <PackageReference Include="Telerik.Windows.Themes.Fluent.for.Wpf" Version="2023.1.117" />
     </ItemGroup>
 
     <ItemGroup>
@@ -28,6 +34,50 @@
       <Content Include="Resources\sqlLiteDemo.db">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Page Update="Common\Resources\ApplicationResourceDictionary.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+      <Page Update="Common\Resources\CaudalieDefaultTheme.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+      <Page Update="Common\Resources\CaudalieResvertrolLiftPalette.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+      <Page Update="Common\Resources\Converters.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+      <Page Update="Common\Resources\Templates.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+      <Page Update="Common\Resources\ThemeAndStyles.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+      <Page Update="Common\UserControls\ErrorStatusWithDetails.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Common\UserControls\ErrorStatusWithDetail.xaml.cs">
+        <DependentUpon>ErrorStatusWithDetails.xaml</DependentUpon>
+      </Compile>
     </ItemGroup>
 
 </Project>
