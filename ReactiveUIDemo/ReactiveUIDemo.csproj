@@ -20,13 +20,6 @@
       <PackageReference Include="ReactiveUI.Validation" Version="4.0.9" />
       <PackageReference Include="ReactiveUI.WPF" Version="20.1.1" />
       <PackageReference Include="Serilog" Version="4.1.0" />
-        <PackageReference Include="Telerik.Windows.Controls.for.Wpf" Version="2023.1.117" />
-        <PackageReference Include="Telerik.Windows.Controls.for.Wpf.fr" Version="2023.1.117" />
-        <PackageReference Include="Telerik.Windows.Controls.GridView.for.Wpf" Version="2023.1.117" />
-        <PackageReference Include="Telerik.Windows.Controls.Input.for.Wpf" Version="2023.1.117" />
-        <PackageReference Include="Telerik.Windows.Controls.Navigation.for.Wpf" Version="2023.1.117" />
-        <PackageReference Include="Telerik.Windows.Data.for.Wpf" Version="2023.1.117" />
-        <PackageReference Include="Telerik.Windows.Themes.Fluent.for.Wpf" Version="2023.1.117" />
     </ItemGroup>
 
     <ItemGroup>
@@ -78,6 +71,30 @@
       <Compile Update="Common\UserControls\ErrorStatusWithDetail.xaml.cs">
         <DependentUpon>ErrorStatusWithDetails.xaml</DependentUpon>
       </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="Telerik.Windows.Controls">
+        <HintPath>..\Vendor\Telerik.Windows.Controls.dll</HintPath>
+      </Reference>
+      <Reference Include="Telerik.Windows.Controls.GridView">
+        <HintPath>..\Vendor\Telerik.Windows.Controls.GridView.dll</HintPath>
+      </Reference>
+      <Reference Include="Telerik.Windows.Controls.Input">
+        <HintPath>..\Vendor\Telerik.Windows.Controls.Input.dll</HintPath>
+      </Reference>
+      <Reference Include="Telerik.Windows.Controls.Navigation">
+        <HintPath>..\Vendor\Telerik.Windows.Controls.Navigation.dll</HintPath>
+      </Reference>
+      <Reference Include="Telerik.Windows.Controls.resources">
+        <HintPath>..\Vendor\fr\Telerik.Windows.Controls.resources.dll</HintPath>
+      </Reference>
+      <Reference Include="Telerik.Windows.Data">
+        <HintPath>..\Vendor\Telerik.Windows.Data.dll</HintPath>
+      </Reference>
+      <Reference Include="Telerik.Windows.Themes.Fluent">
+        <HintPath>..\Vendor\Telerik.Windows.Themes.Fluent.dll</HintPath>
+      </Reference>
     </ItemGroup>
 
 </Project>
