@@ -9,6 +9,7 @@ using ReactiveUIDemo.Common.Exceptions;
 using ReactiveUIDemo.Models;
 using ReactiveUIDemo.Services.Abstractions;
 using ReactiveUIDemo.ViewModels.EditViewModels;
+using ReactiveUIDemo.ViewModels.AddViewModels;
 using Serilog;
 
 namespace ReactiveUIDemo.ViewModels;
@@ -23,9 +24,12 @@ public class ReactiveUiDemoViewModel: ReactiveObject
     
     public ReactiveCommand<Unit, Unit> DeleteCommand { get; set; }
     public ReactiveCommand<Unit, Unit> EditCommand { get; set; }
+    public ReactiveCommand<Unit, Unit> AddCommand { get; set; }
     public ReactiveCommand<ArticlesModel, ArticlesModel> OpenDrawerCommand { get; set; }
+    public ReactiveCommand<ArticlesModel, ArticlesModel> OpenEmptyDrawerCommand { get; set; }
     
     public Interaction<ReactiveUiDemoEditViewModel, ArticlesModel> EditArticleInteraction { get; set; }
+    public Interaction<ReactiveUiDemoAddViewModel, ArticlesModel> AddArticleInteraction { get; set; }
 
     private IReactiveUiDemoService Service { get; set; }
     
@@ -48,12 +52,21 @@ public class ReactiveUiDemoViewModel: ReactiveObject
             .Subscribe();
 
         EditArticleInteraction = new Interaction<ReactiveUiDemoEditViewModel, ArticlesModel>();
+        AddArticleInteraction = new Interaction<ReactiveUiDemoAddViewModel, ArticlesModel>();
+        
 
         OpenDrawerCommand = ReactiveCommand.CreateFromObservable<ArticlesModel, ArticlesModel>(article =>
         {
             var vm = new ReactiveUiDemoEditViewModel(Service, article);
             return EditArticleInteraction.Handle(vm);
         });
+
+        OpenEmptyDrawerCommand = ReactiveCommand.CreateFromObservable<ArticlesModel, ArticlesModel>(_ =>
+        {
+            var vm = new ReactiveUiDemoAddViewModel(Service);
+            return AddArticleInteraction.Handle(vm);
+        }
+        );
 
         EditCommand = ReactiveCommand.Create<Unit, Unit>(_ =>
         {
@@ -70,6 +83,12 @@ public class ReactiveUiDemoViewModel: ReactiveObject
             _articlesSourceCache.Remove(toDelete);
             return Unit.Default;
         }, AtLeastOneIsSelected());
+
+        AddCommand = ReactiveCommand.Create<Unit, Unit>(_ =>
+        {
+            OpenEmptyDrawerCommand.Execute().Subscribe();
+            return Unit.Default;
+        });
         
         OpenDrawerCommand.Subscribe(result =>
         {

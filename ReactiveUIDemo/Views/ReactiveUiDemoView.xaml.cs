@@ -28,6 +28,7 @@ public partial class ReactiveUiDemoView
                     this.Bind(ViewModel, vm => vm.SelectedItems, v => v.ArticlesGridView.SelectedItems).DisposeWith(disposables);
                     
                     this.BindCommand(ViewModel, vm => vm.EditCommand, v => v.EditButton).DisposeWith(disposables);
+                    this.BindCommand(ViewModel, vm => vm.AddCommand, v => v.AddButton).DisposeWith(disposables);
                     this.BindCommand(ViewModel, vm => vm.DeleteCommand, v => v.DeleteButton).DisposeWith(disposables);
 
                     this.OneWayBind(ViewModel, vm => vm.ShowErrorStatus, v => v.ErrorStatusView.Visibility, selector: x => x ? Visibility.Visible : Visibility.Collapsed)
