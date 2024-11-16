@@ -19,12 +19,23 @@ public class ReactiveUiDemoEditViewModel : ReactiveObject
         Service = service;
 
         Article = article;
-        
-        SaveCommand = ReactiveCommand.Create<Unit, ArticlesModel>(_ =>
+
+        if (Article.Id == 0)
         {
-            Service.SaveArticleModel(Article);
-            return Article;
-        });
+            SaveCommand = ReactiveCommand.Create<Unit, ArticlesModel>(_ =>
+            {
+                Service.AddArticleModel(Article);
+                return Article;
+            });
+        }
+        else
+        {
+            SaveCommand = ReactiveCommand.Create<Unit, ArticlesModel>(_ =>
+            {
+                Service.SaveArticleModel(Article);
+                return Article;
+            });
+        }
 
         CancelCommand = ReactiveCommand.Create<Unit, ArticlesModel>(_ => null);
     }

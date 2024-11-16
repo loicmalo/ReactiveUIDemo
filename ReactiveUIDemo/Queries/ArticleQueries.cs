@@ -41,15 +41,14 @@ public class ArticleQueries : IArticleQueries
         connection.Execute("DELETE FROM main.article WHERE id = @Id", param: new { Id = id }, transaction: transaction);
     }
 
-    public void InsertArticle(IDbConnection connection, IDbTransaction transaction = null)
+    public void InsertArticle(IDbConnection connection, ArticlesModel article, IDbTransaction transaction = null)
     {
         connection.Execute(
             """
             INSERT INTO
                 main.article (reference, designation, poids, quantité)
-            VALUES()
+            VALUES(@Reference, @Designation, @Poids, @Quantite)
 
-"""
-            );
+            """, param: article, transaction: transaction);
     }
 }

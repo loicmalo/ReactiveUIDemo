@@ -36,6 +36,17 @@ public class ReactiveUiDemoService : IReactiveUiDemoService
         transaction.Commit();
     }
 
+    public void AddArticleModel(ArticlesModel article)
+    {
+        using var conn = ArticleDbConnectionFactory.CreateConnection();
+        conn.Open();
+        using var transaction = conn.BeginTransaction();
+
+        _articleQueries.InsertArticle(conn, article, transaction);
+
+        transaction.Commit();
+    }
+
     public void DeleteArticles(IEnumerable<int> select)
     {
         using var conn = ArticleDbConnectionFactory.CreateConnection();
