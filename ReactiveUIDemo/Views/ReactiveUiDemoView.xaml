@@ -41,7 +41,7 @@
                 MouseDoubleClick="ArticlesGridView_OnMouseDoubleClick"
                 d:DataContext="{d:DesignInstance models:ArticlesModel}">
                 <telerik:RadGridView.Columns>
-                    <telerik:GridViewDataColumn Header="References" Width="*" UniqueName="References" DataMemberBinding="{Binding Reference}" />
+                    <telerik:GridViewDataColumn Header="Reference" Width="*" UniqueName="Reference" DataMemberBinding="{Binding Reference}" />
                     <telerik:GridViewDataColumn Header="Designation" Width="*" UniqueName="Designation" DataMemberBinding="{Binding Designation}" />
                     <telerik:GridViewDataColumn Header="Poids" Width="*" UniqueName="Poids" DataMemberBinding="{Binding Poids}" DataFormatString="{} {0:0.##}" />
                     <telerik:GridViewDataColumn Header="Quantite" Width="*" UniqueName="Quantité" DataMemberBinding="{Binding Quantite}" />

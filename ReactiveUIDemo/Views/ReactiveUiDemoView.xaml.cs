@@ -26,7 +26,7 @@ public partial class ReactiveUiDemoView
 
                     this.Bind(ViewModel, vm => vm.Articles, v => v.ArticlesGridView.ItemsSource).DisposeWith(disposables);
                     this.Bind(ViewModel, vm => vm.SelectedItems, v => v.ArticlesGridView.SelectedItems).DisposeWith(disposables);
-                    
+
                     this.BindCommand(ViewModel, vm => vm.EditCommand, v => v.EditButton).DisposeWith(disposables);
                     this.BindCommand(ViewModel, vm => vm.AddCommand, v => v.AddButton).DisposeWith(disposables);
                     this.BindCommand(ViewModel, vm => vm.DeleteCommand, v => v.DeleteButton).DisposeWith(disposables);
@@ -35,7 +35,25 @@ public partial class ReactiveUiDemoView
                         .DisposeWith(disposables);
                     this.OneWayBind(ViewModel, vm => vm.RecordingException, v => v.ErrorStatusView.ExceptionDetails)
                         .DisposeWith(disposables);
-                    
+
+                    this.BindInteraction(ViewModel, vm => vm.EditArticleInteraction, context =>
+                    {
+                        var view = new ReactiveUiDemoEditView
+                        {
+                            ViewModel = context.Input,
+                            EditDrawerHandler = EditDrawerHandler
+                        };
+
+                        EditDrawerHandler.OpenEditDrawerCommand.Execute(view).SubscribeSafe();
+
+                        return view.ViewModel.SaveCommand
+                            .Merge(view.ViewModel.CancelCommand)
+                            .Do(_ =>
+                            {
+                                EditDrawerHandler.CloseEditDrawerCommand.Execute().Subscribe();
+                            })
+                            .Do(context.SetOutput);
+                    }).DisposeWith(disposables);
                     this.BindInteraction(ViewModel, vm => vm.EditArticleInteraction, context =>
                     {
                         var view = new ReactiveUiDemoEditView
