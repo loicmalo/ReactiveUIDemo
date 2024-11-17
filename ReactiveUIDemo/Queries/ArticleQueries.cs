@@ -20,7 +20,21 @@ public class ArticleQueries : IArticleQueries
             FROM main.article
             """, transaction: transaction).ToList();
     }
-
+    public ArticlesModel GetArticle(IDbConnection connection, int lastInsertedId, IDbTransaction transaction = null)
+    {
+        return connection.QuerySingle<ArticlesModel>(
+            """
+            SELECT
+                id as Id, 
+                reference as Reference,
+                designation as Designation,
+                poids as Poids,
+                quantité as Quantite
+            FROM main.article
+            WHERE id = @Id
+            """, param: new { Id = lastInsertedId }, transaction: transaction
+            );
+    }
     public void UpdateArticle(IDbConnection connection, ArticlesModel article, IDbTransaction transaction = null)
     {
         connection.Execute(
@@ -41,14 +55,15 @@ public class ArticleQueries : IArticleQueries
         connection.Execute("DELETE FROM main.article WHERE id = @Id", param: new { Id = id }, transaction: transaction);
     }
 
-    public void InsertArticle(IDbConnection connection, ArticlesModel article, IDbTransaction transaction = null)
+    public int InsertArticle(IDbConnection connection, ArticlesModel article, IDbTransaction transaction = null)
     {
-        connection.Execute(
+        return connection.QuerySingle<int>(
             """
             INSERT INTO
                 main.article (reference, designation, poids, quantité)
-            VALUES(@Reference, @Designation, @Poids, @Quantite)
-
+            VALUES(@Reference, @Designation, @Poids, @Quantite);
+            SELECT last_insert_rowid();
             """, param: article, transaction: transaction);
+
     }
 }

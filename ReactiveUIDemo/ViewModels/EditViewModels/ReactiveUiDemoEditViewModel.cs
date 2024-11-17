@@ -24,8 +24,7 @@ public class ReactiveUiDemoEditViewModel : ReactiveObject
         {
             SaveCommand = ReactiveCommand.Create<Unit, ArticlesModel>(_ =>
             {
-                Service.AddArticleModel(Article);
-                return Article;
+                return Service.AddArticleModel(Article);
             });
         }
         else
