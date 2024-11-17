@@ -54,24 +54,6 @@ public partial class ReactiveUiDemoView
                             })
                             .Do(context.SetOutput);
                     }).DisposeWith(disposables);
-                    this.BindInteraction(ViewModel, vm => vm.EditArticleInteraction, context =>
-                    {
-                        var view = new ReactiveUiDemoEditView
-                        {
-                            ViewModel = context.Input,
-                            EditDrawerHandler = EditDrawerHandler
-                        };
-
-                        EditDrawerHandler.OpenEditDrawerCommand.Execute(view).SubscribeSafe();
-
-                        return view.ViewModel.SaveCommand
-                            .Merge(view.ViewModel.CancelCommand)
-                            .Do(_ =>
-                            {
-                                EditDrawerHandler.CloseEditDrawerCommand.Execute().Subscribe();
-                            })
-                            .Do(context.SetOutput);
-                    }).DisposeWith(disposables);
                 });
         });
     }
