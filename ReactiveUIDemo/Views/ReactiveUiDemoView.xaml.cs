@@ -30,6 +30,7 @@ public partial class ReactiveUiDemoView
                     this.BindCommand(ViewModel, vm => vm.EditCommand, v => v.EditButton).DisposeWith(disposables);
                     this.BindCommand(ViewModel, vm => vm.AddCommand, v => v.AddButton).DisposeWith(disposables);
                     this.BindCommand(ViewModel, vm => vm.DeleteCommand, v => v.DeleteButton).DisposeWith(disposables);
+                    this.Bind(ViewModel, vm=>vm.SearchTerm, v => v.searchTextBox.Text).DisposeWith(disposables);
 
                     this.OneWayBind(ViewModel, vm => vm.ShowErrorStatus, v => v.ErrorStatusView.Visibility, selector: x => x ? Visibility.Visible : Visibility.Collapsed)
                         .DisposeWith(disposables);

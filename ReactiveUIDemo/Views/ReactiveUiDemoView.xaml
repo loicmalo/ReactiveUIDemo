@@ -13,7 +13,7 @@
                 xmlns:helpers="clr-namespace:ReactiveUIDemo.Common.Helpers"
                 mc:Ignorable="d"
                 d:DesignHeight="600" d:DesignWidth="600">
-        
+
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -21,25 +21,37 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
-    
+
     <Grid>
-        <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="31*"/>
+            <ColumnDefinition Width="569*"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="53*"/>
+                <ColumnDefinition Width="547*"/>
+            </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            
+        <TextBox HorizontalAlignment="Left" Margin="10,0,0,0" TextWrapping="Wrap" x:Name ="searchTextBox" Text="TextBox" VerticalAlignment="Top" Width="120" Grid.ColumnSpan="2" Panel.ZIndex="1000"/>
+
             <telerik:RadGridView
                 Grid.Row="0"
                 x:Name="ArticlesGridView"
-                Margin="10"
+                Margin="10,10,10,10"
                 SelectionMode="Extended"
                 RowIndicatorVisibility="Collapsed"
                 IsReadOnly="True"
                 AutoGenerateColumns="False"
                 MouseDoubleClick="ArticlesGridView_OnMouseDoubleClick"
-                d:DataContext="{d:DesignInstance models:ArticlesModel}">
+                IsFilteringAllowed ="True"
+                ShowSearchPanel="False"
+                ShowGroupPanel="False"
+                d:DataContext="{d:DesignInstance models:ArticlesModel}" Grid.ColumnSpan="2">
                 <telerik:RadGridView.Columns>
                     <telerik:GridViewDataColumn Header="Reference" Width="*" UniqueName="Reference" DataMemberBinding="{Binding Reference}" />
                     <telerik:GridViewDataColumn Header="Designation" Width="*" UniqueName="Designation" DataMemberBinding="{Binding Designation}" />
@@ -47,22 +59,22 @@
                     <telerik:GridViewDataColumn Header="Quantite" Width="*" UniqueName="Quantité" DataMemberBinding="{Binding Quantite}" />
                 </telerik:RadGridView.Columns>
             </telerik:RadGridView>
-            
-            <StackPanel Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" Orientation="Horizontal" Margin="5">
+
+            <StackPanel Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" Orientation="Horizontal" Margin="5,5,0,5" Grid.ColumnSpan="2">
                 <telerik:RadPathButton x:Name="AddButton" Content="Nouveau" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphPlus}}" PathStyle="{StaticResource GreenColorPathStyle}" Height="35" Margin="5,0,5,0" />
                 <telerik:RadPathButton x:Name="EditButton" Content="Modifier" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphEdit}}" PathStyle="{StaticResource BlueColorPathStyle}" Height="35" Margin="5,0,5,0" />
                 <telerik:RadPathButton x:Name="DeleteButton" Content="Supprimer" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphClose}}" PathStyle="{StaticResource RedColorPathStyle}"  Height="35" Margin="5,0,5,0" />
             </StackPanel>
-            
-            
+
+
             <userControls:ErrorStatusWithDetails Grid.Column="0" Grid.Row="2" x:Name="ErrorStatusView" 
-                                                 Margin="0 10 0 0" Visibility="Collapsed" 
-                                                 ErrorStatusMessage="Une erreur est survenue lors de l'enregistrement."/>
+                                                 Margin="0,10,0,-10" Visibility="Collapsed" 
+                                                 ErrorStatusMessage="Une erreur est survenue lors de l'enregistrement." Grid.ColumnSpan="2"/>
         </Grid>
-        
+
         <!-- Overlay opaque -->
-        <Grid Background="#80505090" x:Name="OverlayGrid" Visibility="Hidden" Opacity="0" />
+        <Grid Background="#80505090" x:Name="OverlayGrid" Visibility="Hidden" Opacity="0" Grid.ColumnSpan="2" />
         <!-- Panel d'édition, s'affiche sous forme de Drawer -->
-        <Grid Width="0" HorizontalAlignment="Right" x:Name="EditPlaceHolderGrid" />
+        <Grid Width="0" HorizontalAlignment="Left" x:Name="EditPlaceHolderGrid" Grid.Column="1" Margin="569,0,0,0" />
     </Grid>
 </abstractions:ViewWithEditDrawer>

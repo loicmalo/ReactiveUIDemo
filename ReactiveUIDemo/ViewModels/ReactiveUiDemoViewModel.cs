@@ -2,6 +2,7 @@
 using System.Reactive;
 using System.Reactive.Linq;
 using DynamicData;
+using DynamicData.Binding;
 using ReactiveUI;
 using ReactiveUI.Fody.Helpers;
 using ReactiveUIDemo.Common;
@@ -18,7 +19,14 @@ public class ReactiveUiDemoViewModel: ReactiveObject
     private readonly SourceCache<ArticlesModel, Guid> _articlesSourceCache = new(i => i.UniqueId);
     private readonly ReadOnlyObservableCollection<ArticlesModel> _articles;
     public ReadOnlyObservableCollection<ArticlesModel> Articles => _articles;
-    
+
+    private string _searchTerm;
+    public string SearchTerm
+    {
+        get => _searchTerm;
+        set => this.RaiseAndSetIfChanged(ref _searchTerm, value);
+    }
+
     public ObservableCollection<object> SelectedItems { get; set; } = new();
     
     public ReactiveCommand<Unit, Unit> DeleteCommand { get; set; }
@@ -37,13 +45,18 @@ public class ReactiveUiDemoViewModel: ReactiveObject
     
     public ReactiveUiDemoViewModel(IReactiveUiDemoService service)
     {
+        var filter = this.WhenValueChanged(t => t.SearchTerm)
+        .Throttle(TimeSpan.FromMilliseconds(250))
+        .Select(BuildFilter);
+
         Service = service;
             
         _articlesSourceCache
             .Connect()
             .ObserveOn(RxApp.TaskpoolScheduler)
             .AutoRefresh()
-            .SortBy(x => x.Reference)
+            .SortBy(x => x.Quantite)
+            .Filter(filter)
             .ObserveOn(RxApp.MainThreadScheduler)
             .Bind(out _articles)
             .Subscribe();
@@ -113,4 +126,13 @@ public class ReactiveUiDemoViewModel: ReactiveObject
     {
         return this.WhenAnyValue(vm => vm.SelectedItems.Count).Select(x => x > 0);
     }
+
+    private Func<ArticlesModel, bool> BuildFilter(string searchText)
+    {
+        if (string.IsNullOrEmpty(searchText)) return articleModel => true;
+
+        return am => am.Reference.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                    am.Designation.Contains(searchText, StringComparison.OrdinalIgnoreCase);
+    }
+
 }
