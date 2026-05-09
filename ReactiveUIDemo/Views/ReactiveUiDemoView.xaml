@@ -33,14 +33,15 @@
                 <ColumnDefinition Width="547*"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-        <TextBox HorizontalAlignment="Left" Margin="10,0,0,0" TextWrapping="Wrap" x:Name ="searchTextBox" Text="TextBox" VerticalAlignment="Top" Width="120" Grid.ColumnSpan="2" Panel.ZIndex="1000"/>
+        <TextBox Grid.Row="0" HorizontalAlignment="Left" Margin="10,0,0,0" TextWrapping="Wrap" x:Name ="searchTextBox" Text="TextBox" VerticalAlignment="Top" Width="200" Grid.ColumnSpan="2" Panel.ZIndex="1000" Height="30"/>
 
             <telerik:RadGridView
-                Grid.Row="0"
+                Grid.Row="1"
                 x:Name="ArticlesGridView"
                 Margin="10,10,10,10"
                 SelectionMode="Extended"
@@ -60,14 +61,14 @@
                 </telerik:RadGridView.Columns>
             </telerik:RadGridView>
 
-            <StackPanel Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" Orientation="Horizontal" Margin="5,5,0,5" Grid.ColumnSpan="2">
+            <StackPanel Grid.Row="2" Grid.Column="0" HorizontalAlignment="Left" Orientation="Horizontal" Margin="5,5,0,5" Grid.ColumnSpan="2">
                 <telerik:RadPathButton x:Name="AddButton" Content="Nouveau" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphPlus}}" PathStyle="{StaticResource GreenColorPathStyle}" Height="35" Margin="5,0,5,0" />
                 <telerik:RadPathButton x:Name="EditButton" Content="Modifier" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphEdit}}" PathStyle="{StaticResource BlueColorPathStyle}" Height="35" Margin="5,0,5,0" />
                 <telerik:RadPathButton x:Name="DeleteButton" Content="Supprimer" PathGeometry="{telerik:RadGlyph Glyph={StaticResource GlyphClose}}" PathStyle="{StaticResource RedColorPathStyle}"  Height="35" Margin="5,0,5,0" />
             </StackPanel>
 
 
-            <userControls:ErrorStatusWithDetails Grid.Column="0" Grid.Row="2" x:Name="ErrorStatusView" 
+            <userControls:ErrorStatusWithDetails Grid.Column="0" Grid.Row="3" x:Name="ErrorStatusView" 
                                                  Margin="0,10,0,-10" Visibility="Collapsed" 
                                                  ErrorStatusMessage="Une erreur est survenue lors de l'enregistrement." Grid.ColumnSpan="2"/>
         </Grid>
